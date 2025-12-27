@@ -1,0 +1,49 @@
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+
+ALTER VIEW FCA_Appointments
+AS
+(
+SELECT 
+      a.[ID - Patient Chart]
+    ,a.[# Appointments]
+      ,a.[ID - Appointment]
+      ,a.[Appointment ID - Unique]
+  
+      ,TRY_CAST([Appointment Date] AS DATE) [Appointment Date] 
+      ,a.[Appointment Duration (minutes)]
+      ,a.[Status Name]
+     ,a.[# Checked In]
+   ,a.[# Cancelled By Provider]
+    ,a.[# Cancelled By Patient]
+    ,a.[# No Show]
+    ,a.[# Rescheduled]
+    ,a.[# Pending]
+     ,a.[# Not Checked In]
+      ,a.[# Not Rescheduled]
+      ,a.[Resource]
+      ,a.[Resource Username]
+      ,a.[Visit Type]
+      ,a.[Type - Group or Individual]
+      ,a.[Group Name]
+     ,a.[Notes]
+    ,a.[Progress Note Status]
+      ,a.[Location]
+	  ,b.[MedicaidID]
+	  ,b.[Address City]
+      ,b.[Address State]
+      ,b.[Address Zip]
+	  ,b.[Race 1]
+    ,b.[# Patients]
+      ,b.[Patient Name - First Last]
+      ,b.[Date Of Birth]
+      ,b.[Age (Current)]
+      ,b.[Age (Decade Range)]
+	  ,b.[Ethnicity 1]
+	FROM [FCA_10e11_RAW].[pbi].[Appointment] a
+	LEFT JOIN [FCA_10e11_RAW].[pbi].[Patient Details] b on a.[ID - Patient Chart] = b.[ID - Patient] 
+	where YEAR(a.[Appointment Date]) IN (2024,2025)
+	AND a.[ID - Patient Chart] IS NOT NULL
+	)
